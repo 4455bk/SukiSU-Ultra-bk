@@ -12,6 +12,8 @@
 #include <linux/version.h>
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 14, 0)
 #include <linux/compiler_types.h>
+#include <linux/task_work.h>
+#include <linux/sched/task.h>
 #endif
 
 #include "klog.h" // IWYU pragma: keep
@@ -26,6 +28,10 @@
 
 #define KSU_APP_PROFILE_PRESERVE_UID 9999 // NOBODY_UID
 #define KSU_DEFAULT_SELINUX_DOMAIN "u:r:" KERNEL_SU_DOMAIN ":s0"
+
+#ifndef TWA_RESUME
+#define TWA_RESUME true
+#endif
 
 static DEFINE_MUTEX(allowlist_mutex);
 
